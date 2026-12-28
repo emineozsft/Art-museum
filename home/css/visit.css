@@ -1,0 +1,39 @@
+.visit { padding-bottom: 5rem }
+.visit nav { display:flex; flex-wrap:wrap; gap:1rem 2rem; padding:1.5rem 0; border-bottom:1px solid var(--line) }
+.visit nav a { font-weight:600 }
+.visit nav [aria-current], .visit article p a { color:var(--accent); text-decoration:underline; text-underline-offset:5px }
+.v-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; margin:2rem 0 }
+.v-grid.products { grid-template-columns:repeat(3,minmax(0,1fr)) }
+.visit article { background:var(--paper); border:1px solid var(--line); padding:clamp(1rem,3vw,2.5rem); border-radius:16px; overflow-wrap:anywhere }
+.visit article img { width:100%; aspect-ratio:4/3; object-fit:contain; background:var(--wall); margin-bottom:1.5rem }
+.visit article h2 { font-size:clamp(1.5rem,3vw,2.35rem); margin-bottom:1rem }
+.visit article p { color:var(--ink-soft); margin:1rem 0; line-height:1.65 }
+.visit dl { display:grid; grid-template-columns:1fr auto; margin-bottom:1.5rem }
+.visit :is(dt,dd) { border-bottom:1px solid var(--line); padding:.9rem 0; margin:0 }
+.visit dd { text-align:right; font-weight:bold }
+.visit form,.visit label { display:grid; gap:.75rem; min-width:0 }
+.visit :is(select,input,textarea) { width:100%; min-width:0; font:inherit; border:1px solid var(--accent); border-radius:6px; background:var(--plaster); color:var(--ink); padding:.75rem }
+.visit .btn { background:var(--chocolate); color:var(--cream); padding:.85rem 1.25rem; border-radius:30px; cursor:pointer; justify-self:start; white-space:normal }
+.visit .btn:hover { background:#78401d }
+@media(max-width:760px){ .visit .v-grid {grid-template-columns:1fr} }
+
+/* Keep Bootstrap navigation in the museum palette. */
+.site-header .navbar-nav .nav-link, .visit .navbar .nav-link { color:var(--ink) }
+.visit .navbar .nav-link:is(:hover,[aria-current]) { color:var(--accent) }
+.visit .navbar-toggler { color:var(--ink); border:1px solid var(--accent); padding:.65rem 1rem }
+.visit .breadcrumb { display:block }
+.visit .navbar { row-gap:0 }
+.site-header .navbar { padding:0 }
+
+#booking :is(input, select) { height: 3.25rem; box-sizing: border-box; }
+#booking small:empty { display: none; }
+
+.exhibition-map { margin-block: 2rem; }
+.exhibition-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(18rem, 44vw, 28rem);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--wall);
+}
