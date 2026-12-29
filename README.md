@@ -1,6 +1,6 @@
 # Arté
 
-Arté is a website for a made-up art museum. We are building it as a group project for our frontend course at Near East University, using HTML, CSS, JavaScript and [Bootstrap 5.0.2](https://getbootstrap.com/docs/5.0/). Bootstrap is already in the repo, so there is nothing to install.
+Arté is a website for a made-up art museum about Cyprus, Near East University and different art from around the world. We are building it as a group project for our frontend course at Near East University, using HTML, CSS, JavaScript and [Bootstrap 5.0.2](https://getbootstrap.com/docs/5.0/). Bootstrap is already in the repo, so there is nothing to install.
 
 You can look through 104 real artworks, read the story behind each one and plan a visit. All the artworks are in the public domain.
 
@@ -34,7 +34,7 @@ Clicking a picture opens its story, its details and, for most works, some close-
 
 ## Home
 
-The museum's name fills the screen for a moment each time Home opens. After that, pictures circle around the headline. You can spin them, or click one to open it.
+The museum's name fills the screen each time Home opens. Then it moves into its place as the title and stays there, and six pictures float behind it. Click one to open it.
 
 Further down, three rows of works slide in from the sides, one row for each wall. The four squares under "Plan your visit" show their name first and then a painting.
 
@@ -85,8 +85,8 @@ Everything is in the `home` folder.
 | `js/signup.js` | Checks the sign up form and saves the account |
 | `vendor/bootstrap` | Bootstrap's CSS and JavaScript |
 | `scss/arte.scss` | The museum colours for Bootstrap |
-| `js/motion.js` | Smooth scrolling and the headline animation on Home |
-| `js/home.js` | Circling pictures, sliding rows and squares, for Home, About us and FAQ |
+| `js/motion.js` | Smooth scrolling, and section titles that slide in |
+| `js/home.js` | The opening of Home with the floating pictures, and the sliding rows and squares on Home, About us and FAQ |
 | `js/about.js` | The moving strips on About us, FAQ and Sign up, and the drifting pictures on About us |
 | `js/gallery.js` | The draggable wall and its search |
 | `js/artwork.js` | Fills in the artwork page |
@@ -96,7 +96,7 @@ Everything is in the `home` folder.
 Some things you may want to change:
 
 - To move a work to another wall, change its `room` in `gallery-data.js`.
-- To swap a picture that circles on Home, change its number in `PATHS` in `home.js`. The numbers are the ids in `gallery-data.js`. `ROUND` sets how many seconds one circle takes.
+- To swap a picture that floats on Home, change its number in `index.html` in the link and the `src`, and update `width` and `height`. The numbers are the ids in `gallery-data.js`.
 - To swap a picture in the menu, change its number in `PICTURES` in `main.js`.
 
 ## Adding your page

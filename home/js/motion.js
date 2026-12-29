@@ -30,33 +30,6 @@
     }).observe(menu, { attributes: true, attributeFilter: ["hidden"] });
   }
 
-  /* Home: hero title animation */
-  var title = document.querySelector(".hero h1");
-  if (title) {
-    var text = title.textContent.trim();
-    title.setAttribute("aria-label", text);
-    title.innerHTML = text.split(/\s+/).map(function (word) {
-      return '<span class="word" aria-hidden="true"><span>' + word + "</span></span>";
-    }).join(" ");
-
-    /* Wait until the museum name has gone */
-    var opening = document.querySelector(".opening");
-    var intro = gsap.timeline({ defaults: { ease: ease }, delay: opening ? 1.6 : 0 });
-    intro
-      .from(".hero h1 .word > span", { yPercent: 110, duration: 1.2, stagger: 0.045 })
-      .from(".hero-intro", { y: 24, opacity: 0, duration: 1 }, "-=0.9")
-      .from(".hero .btn-row > *", { y: 20, opacity: 0, duration: 0.9, stagger: 0.08 }, "-=0.8");
-  }
-
-  /* Home: hero fades on scroll */
-  var hero = document.querySelector(".hero");
-  if (hero) {
-    gsap.to(".hero-text", {
-      yPercent: -14, opacity: 0.25, ease: "none",
-      scrollTrigger: { trigger: hero, start: "top top", end: "bottom top", scrub: true }
-    });
-  }
-
   /* Section titles slide in */
   gsap.utils.toArray(".section-head").forEach(function (head) {
     gsap.from(head.children, {
