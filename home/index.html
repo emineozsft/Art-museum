@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Home | Arté</title>
-  <meta name="description" content="Visit Arté: paintings, sculpture, botanical art and vintage cars. See exhibitions, plan your visit and browse the collection.">
+  <meta name="description" content="Art from Cyprus and the rest of the world, by students at Near East University. See the collection, find exhibitions and plan your visit.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&amp;display=swap">
@@ -13,11 +13,10 @@
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap-arte.min.css">
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/home.css">
+  <!-- Hides the first screen until js/home.js starts the opening -->
+  <script>document.documentElement.classList.add("is-opening");</script>
 </head>
 <body>
-  <!-- Museum name, shown each time Home opens -->
-  <div class="opening" aria-hidden="true"><span>Arté</span></div>
-
   <!-- Skip link -->
   <a class="skip-link" href="#main">Skip to content</a>
   <!-- Header. Bootstrap: Navbar (https://getbootstrap.com/docs/5.0/components/navbar/#nav) -->
@@ -81,17 +80,28 @@
 
   <!-- Main content -->
   <main id="main">
-    <!-- Hero -->
-    <section class="hero">
-      <!-- Circling pictures: filled in by js/home.js -->
-      <div class="orbit" id="orbit" role="group" aria-label="Pictures from the collection"></div>
-      <div class="wrap hero-grid">
-        <div class="hero-text">
-          <h1>Paintings, sculpture and a few vintage cars, under one roof</h1>
-          <p class="hero-intro">Explore the collection online, see what's on, and book your visit to the galleries.</p>
-          <div class="btn-row">
-            <a class="btn" href="exhibitions.html">See exhibitions</a>
-            <a class="btn btn-quiet" href="hours-prices.html">Plan your visit</a>
+    <!-- First screen: the museum name moves into its place, and pictures float behind it (js/home.js).
+         data-place and data-phone are the width, x and y of each picture, measured in letter sizes. -->
+    <section class="title-hero" id="title-hero">
+      <div class="title-stage">
+        <a class="title-pic frame-paintings" href="artwork.html?id=436535" data-place="0.62 -0.8 -0.32" data-phone="0.64 -0.6 -0.5" draggable="false"><img src="images/art/436535/small.webp" width="1280" height="1002" alt="Wheat Field with Cypresses" draggable="false"></a>
+        <a class="title-pic frame-statues" href="artwork.html?id=cyprus-figurines" data-place="0.5 -0.66 0.4" data-phone="0.56 -0.62 0.5" draggable="false"><img src="images/art/cyprus-figurines/small.webp" width="900" height="715" alt="Bird-Faced Figurines" draggable="false"></a>
+        <a class="title-pic frame-paintings" href="artwork.html?id=436528" data-place="0.42 0.1 -0.36" data-phone="0.46 0.1 -0.56" draggable="false"><img src="images/art/436528/small.webp" width="1280" height="1015" alt="Irises" draggable="false"></a>
+        <a class="title-pic frame-statues" href="artwork.html?id=cyprus-woman" data-place="0.25 -0.13 0.36" data-phone="0.29 -0.05 0.56" draggable="false"><img src="images/art/cyprus-woman/small.webp" width="900" height="1193" alt="Limestone Statue of a Woman" draggable="false"></a>
+        <a class="title-pic frame-art" href="artwork.html?id=45434" data-place="0.58 0.58 0.38" data-phone="0.6 0.56 0.54" draggable="false"><img src="images/art/45434/small.webp" width="1280" height="861" alt="Under the Wave off Kanagawa (The Great Wave)" draggable="false"></a>
+        <a class="title-pic frame-art" href="artwork.html?id=337497" data-place="0.33 0.92 -0.26" data-phone="0.36 0.78 -0.44" draggable="false"><img src="images/art/337497/small.webp" width="959" height="1300" alt="Studies for the Libyan Sibyl" draggable="false"></a>
+        <p class="title-name"><span class="visually-hidden">Arté</span><span aria-hidden="true"><span class="letter"><i>A</i></span><span class="letter"><i>r</i></span><span class="letter"><i>t</i></span><span class="letter"><i>é</i></span></span></p>
+      </div>
+      <!-- Bootstrap: Grid (https://getbootstrap.com/docs/5.0/layout/grid/) -->
+      <div class="wrap title-text">
+        <div class="row align-items-end gy-3 gx-lg-5">
+          <div class="col-md-6"><h1>Art from Cyprus and the rest of the world</h1></div>
+          <div class="col-md-6">
+            <p>See pieces from ancient Cyprus, find the museums at Near East University, and look through different art from around the world.</p>
+            <div class="btn-row">
+              <a class="btn" href="exhibitions.html">See exhibitions</a>
+              <a class="btn btn-quiet" href="hours-prices.html">Plan your visit</a>
+            </div>
           </div>
         </div>
       </div>
@@ -110,7 +120,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>From the collection</h2>
-          <p>Three rooms, and a few works from each.</p>
+          <p>Different art from around the world. A few works from each room.</p>
         </div>
         <div class="lane">
           <a class="lane-name" href="paintings.html"><b>Paintings</b><span>See all 67</span></a>
@@ -146,7 +156,7 @@
           </a></li>
           <li class="col" style="--d:160ms"><a href="exhibitions.html">
             <span class="square"><span class="square-inside"><img src="images/art/437654/1.webp" alt="" loading="lazy" style="--focus:50% 50%"><span class="square-name" aria-hidden="true"><b style="--chars:11">Exhibitions</b></span></span></span>
-            <strong>Exhibitions</strong><small>What's on now, with online booking.</small>
+            <strong>Exhibitions</strong><small>What's on in North Cyprus and at the university.</small>
           </a></li>
           <li class="col" style="--d:320ms"><a href="rules.html">
             <span class="square"><span class="square-inside"><img src="images/art/438817/1.webp" alt="" loading="lazy" style="--focus:50% 60%"><span class="square-name" aria-hidden="true"><b style="--chars:6">Rules</b></span></span></span>
@@ -203,7 +213,7 @@
         <div class="row row-cols-1 row-cols-md-2 g-4" data-reveal-stagger>
         <div class="col"><div class="card teaser h-100">
           <h2>About the museum</h2>
-          <p>Who we are, what we collect and how we look after it.</p>
+          <p>How a class project at Near East University became a museum about Cyprus and the world.</p>
           <a class="btn btn-quiet align-self-start" href="about.html">Read about us</a>
         </div></div>
         <div class="col"><div class="card teaser tinted h-100">
@@ -239,7 +249,6 @@
   <script src="js/motion.js" defer></script>
   <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/gallery-data.js"></script>
   <script src="js/home.js"></script>
 </body>
 </html>

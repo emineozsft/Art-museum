@@ -1,130 +1,96 @@
-/* Home, About us, FAQ and Sign up: the circling pictures, rows that slide in, and squares that show their name */
+/* Home, About us, FAQ and Sign up: the opening of Home, rows that slide in, and squares that show their name */
 
-/* ---------- Pictures that circle like planets ----------
-   Two rings fill the whole first screen: one goes around the headline,
-   and a wider one passes through the corners. Numbers are the ids in js/gallery-data.js */
+/* ---------- First screen of Home ----------
+   1. The museum name rises and fills the screen.
+   2. It moves to its place and stays there.
+   3. The pictures come out from behind it and keep floating. The letters are always in front. */
 (function () {
-  var box = document.getElementById("orbit");
-  if (!box || !window.ARTWORKS) return;
-  var PATHS = [
-    { speed: 1, picture: 1, works: [436535, 196439, 45434, 436532, 544227, 435809, 337497, 437881, 544442, 436528, 318622, 436105] },
-    { speed: 0.8, picture: 1.45, works: [436819, 253370, 438817, 467642, 39328, 435868, 36490, 204758] }
-  ];
-  var ROUND = 52; /* seconds for one full circle */
+  var box = document.getElementById("title-hero");
+  if (!box) return;
+  var stage = box.querySelector(".title-stage"), name = box.querySelector(".title-name");
+  var letters = box.querySelectorAll(".letter i"), text = box.querySelector(".title-text");
+  var header = document.querySelector(".site-header");
   var calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var planets = [], turn = 0, push = 0, width = 0, height = 0;
-
-  PATHS.forEach(function (path, p) {
-    /* The thin line of the ring */
-    path.line = document.createElement("span");
-    path.line.className = "ring";
-    box.append(path.line);
-    path.works.forEach(function (id, i) {
-      var work = ARTWORKS.find(function (w) { return w.id === id; });
-      if (!work) return;
-      var a = document.createElement("a");
-      a.href = "artwork.html?id=" + id;
-      a.draggable = false;
-      a.className = "frame-" + work.room;
-      a.innerHTML = '<img src="images/art/' + id + '/small.webp" draggable="false" decoding="async">';
-      a.firstChild.alt = work.title;
-      box.append(a);
-      planets.push({ node: a, path: path, start: i / path.works.length * Math.PI * 2 + p * 0.4, shape: work.height / work.width });
-    });
+  var pics = [].map.call(box.querySelectorAll(".title-pic"), function (node) {
+    var img = node.firstElementChild;
+    return { node: node, shape: img.getAttribute("height") / img.getAttribute("width") };
   });
+  var letter, fromY, fromScale;
 
   function measure() {
-    width = box.clientWidth;
-    height = box.clientHeight;
-    /* Every picture gets about the same area, whatever its shape */
-    var base = Math.max(66, Math.min(118, width * 0.075, height * 0.145));
-    /* Half the width and half the height of each ring */
-    var phone = width < 700;
-    PATHS[0].x = phone ? width * 0.5 + base * 0.76 : width * 0.425;
-    PATHS[0].y = height * 0.5 - base * 0.72;
-    PATHS[1].x = phone ? width * 0.95 : width * 0.6;
-    PATHS[1].y = height * 0.66;
-    planets.forEach(function (o) {
-      var w = base * o.path.picture / Math.sqrt(o.shape);
-      o.node.style.width = w + "px";
-      o.node.style.height = w * o.shape + "px";
-      o.w = w;
-      o.h = w * o.shape;
+    var width = stage.clientWidth, height = stage.clientHeight, phone = innerWidth <= 760;
+    letter = parseFloat(getComputedStyle(name).fontSize);
+    name.style.left = (width - name.offsetWidth) / 2 + "px";
+    name.style.top = (height - name.offsetHeight) / 2 + "px";
+    /* The name starts in the middle of the whole screen, a little larger */
+    fromY = innerHeight / 2 - (stage.getBoundingClientRect().top + scrollY + height / 2);
+    fromScale = Math.min(1.45, innerWidth * 0.94 / name.offsetWidth);
+    pics.forEach(function (p) {
+      var place = (phone ? p.node.dataset.phone : p.node.dataset.place).split(" ").map(Number);
+      var w = place[0] * letter, h = w * p.shape;
+      p.node.style.width = w + "px";
+      p.node.style.height = h + "px";
+      p.fromMiddleX = place[1] * letter;
+      p.fromMiddleY = place[2] * letter;
+      p.x = width / 2 + p.fromMiddleX - w / 2;
+      p.y = height / 2 + p.fromMiddleY - h / 2;
     });
   }
-  /* open goes from 0 to 1: the pictures fly out from the middle */
-  function place(open) {
-    PATHS.forEach(function (path) {
-      path.line.style.width = 2 * path.x * open + "px";
-      path.line.style.height = 2 * path.y * open + "px";
-      path.line.style.transform = "translate(-50%,-50%)";
+  /* How far a step has come, from 0 to 1. t is the time in seconds. */
+  function step(t, start, long) { return Math.max(0, Math.min(1, (t - start) / long)); }
+  function slowEnd(x) { return 1 - Math.pow(1 - x, 4); }
+  function slowBoth(x) { return x < 0.5 ? 8 * Math.pow(x, 4) : 1 - Math.pow(2 - 2 * x, 4) / 2; }
+
+  function draw(t) {
+    if (t < 4) {
+      letters.forEach(function (l, i) { l.style.transform = "translateY(" + (1 - slowEnd(step(t, 0.1 + i * 0.09, 0.9))) * 115 + "%)"; });
+      var go = slowBoth(step(t, 1.15, 1.25));
+      name.style.transform = "translateY(" + fromY * (1 - go) + "px) scale(" + (fromScale + (1 - fromScale) * go) + ")";
+      var rest = slowEnd(step(t, 2.2, 1));
+      header.style.opacity = text.style.opacity = rest;
+      text.style.transform = "translateY(" + (1 - rest) * 30 + "px)";
+    }
+    pics.forEach(function (p, i) {
+      var open = slowEnd(step(t, 1.8 + i * 0.1, 1.6)), float = calm ? 0 : step(t, 2.6, 2) * letter;
+      /* Every picture floats at its own speed, so they never move together */
+      var x = p.x - p.fromMiddleX * 0.7 * (1 - open) + Math.sin(t * (0.42 + i * 0.05) + i * 1.7) * 0.035 * float;
+      var y = p.y - p.fromMiddleY * 0.9 * (1 - open) + Math.sin(t * (0.6 + i * 0.06) + i * 1.1) * 0.05 * float;
+      var tilt = calm ? 0 : Math.sin(t * 0.4 + i * 2) * 1.6 * open;
+      p.node.style.opacity = Math.min(1, open * 3);
+      p.node.style.transform = "translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) rotate(" + tilt.toFixed(2) + "deg) scale(" + (0.4 + 0.6 * open).toFixed(3) + ")";
     });
-    planets.forEach(function (o) {
-      var angle = o.start + turn * o.path.speed + (1 - open) * 2.2;
-      var x = Math.cos(angle) * o.path.x * open, y = Math.sin(angle) * o.path.y * open;
-      /* A little bigger at the bottom, as if it were nearer */
-      var scale = (1 + Math.sin(angle) * 0.12) * (0.3 + 0.7 * open);
-      o.node.style.transform = "translate(-50%,-50%) translate3d(" + x.toFixed(2) + "px," + y.toFixed(2) + "px,0) scale(" + scale.toFixed(3) + ")";
-      o.node.style.opacity = Math.min(1, open * 1.6);
-    });
+  }
+  function settle() {
+    letters.forEach(function (l) { l.style.transform = ""; });
+    name.style.transform = text.style.transform = text.style.opacity = header.style.opacity = "";
   }
 
-  /* Drag to spin. After a drag the click must not open a picture. */
-  var drag = null, dragged = false, over = false, speed = 1;
-  function angleOf(e) {
-    var area = box.getBoundingClientRect();
-    return Math.atan2((e.clientY - area.top - height / 2) / height, (e.clientX - area.left - width / 2) / width);
+  var seen = true, time = 0, last = null, settled = false;
+  new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; }).observe(box);
+  function frame(now) {
+    if (last !== null && seen && !document.body.classList.contains("menu-open")) time += Math.min(0.05, (now - last) / 1000);
+    last = now;
+    /* The menu can be opened early, and the opening then waits for it */
+    draw(time);
+    if (time >= 4 && !settled) { settled = true; settle(); }
+    requestAnimationFrame(frame);
   }
-  box.addEventListener("pointerdown", function (e) { if (!e.button) { drag = { id: e.pointerId, x: e.clientX, y: e.clientY, angle: angleOf(e) }; dragged = false; } });
-  box.addEventListener("pointermove", function (e) {
-    if (!drag || e.pointerId !== drag.id) return;
-    if (!dragged && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 7) return;
-    if (!dragged) { dragged = true; box.setPointerCapture(e.pointerId); box.classList.add("is-dragging"); }
-    var angle = angleOf(e), step = angle - drag.angle;
-    if (step > Math.PI) step -= Math.PI * 2;
-    if (step < -Math.PI) step += Math.PI * 2;
-    push = step;
-    turn += step;
-    drag.angle = angle;
-    if (calm) place(1);
-  });
-  function drop() { drag = null; box.classList.remove("is-dragging"); }
-  box.addEventListener("pointerup", drop);
-  box.addEventListener("pointercancel", drop);
+  addEventListener("resize", function () { measure(); if (calm) draw(9); });
+  /* The clicked picture grows into its own page */
   box.addEventListener("click", function (e) {
-    if (dragged) { e.preventDefault(); dragged = false; return; }
-    /* The clicked picture grows into its own page */
-    var link = e.target.closest("a");
+    var link = e.target.closest(".title-pic");
     if (link) link.querySelector("img").style.viewTransitionName = "artwork";
   });
-  addEventListener("pageshow", function () { planets.forEach(function (o) { o.node.firstChild.style.viewTransitionName = ""; }); });
-  /* Slows down under the mouse or the Tab key, so a picture is easy to choose */
-  box.addEventListener("pointerover", function (e) { over = e.pointerType === "mouse" && Boolean(e.target.closest("a")); });
-  box.addEventListener("pointerleave", function () { over = false; });
-  box.addEventListener("focusin", function () { over = true; });
-  box.addEventListener("focusout", function () { over = false; });
+  addEventListener("pageshow", function () { pics.forEach(function (p) { p.node.firstElementChild.style.viewTransitionName = ""; }); });
 
-  measure();
-  addEventListener("resize", function () { measure(); if (calm) place(1); });
-  if (calm) { place(1); return; }
-
-  var seen = true;
-  new IntersectionObserver(function (entries) { seen = entries[0].isIntersecting; }).observe(box);
-  var wait = 1500; /* starts when the museum name fades */
-  var begin = null, last = null;
-  place(0);
-  requestAnimationFrame(function frame(now) {
-    if (begin === null) begin = now + wait;
-    var gone = last === null ? 0 : Math.min(0.05, (now - last) / 1000);
-    last = now;
-    if (seen && now >= begin && !document.body.classList.contains("menu-open")) {
-      speed += ((over ? 0.12 : 1) - speed) * 0.06;
-      if (!drag) { turn += gone * speed * Math.PI * 2 / ROUND + push; push *= 0.94; }
-      var t = Math.min(1, (now - begin) / 2200);
-      place(1 - Math.pow(1 - t, 4));
-    }
-    requestAnimationFrame(frame);
+  /* Wait for the font, but never longer than a second */
+  Promise.race([document.fonts.load("800 100px 'Schibsted Grotesk'", "Arté"), new Promise(function (go) { setTimeout(go, 1000); })]).catch(function () {}).then(function () {
+    measure();
+    draw(calm ? 9 : 0);
+    document.documentElement.classList.remove("is-opening");
+    if (!calm) requestAnimationFrame(frame);
   });
+  document.fonts.ready.then(measure);
 })();
 
 /* ---------- Rows and columns slide in when you reach them ---------- */
